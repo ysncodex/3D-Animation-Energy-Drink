@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  :root {
+    --t: 2.3s cubic-bezier(0.42, 0, 0.58, 1);
+  }
+  body {
+    overflow: hidden;
+    background: #000;
+    color: #fff;
+    font-family: Outfit, sans-serif;
+  }
+  main {
+    background: radial-gradient(circle, #272727, #141414 40%, #0a0a0a 60%, #000);
+  }
+  button {
+    font:
+      500 16px/1.5 Outfit,
+      sans-serif;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+  }
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #e0e600;
+    outline-offset: 3px;
+  }
+}
+
+/* Scene motion and can compositing: kept as CSS because utilities cannot express them cleanly. */
+.move {
+  transition:
+    transform var(--t),
+    left var(--t),
+    top var(--t),
+    width var(--t),
+    height var(--t),
+    opacity var(--t);
+}
+.photo {
+  object-fit: cover;
+  border-radius: 40px;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.can {
+  isolation: isolate;
+}
+.can::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 8% 6% 3%;
+  border-radius: 22%;
+  box-shadow: 20px 10px 50px #000b;
+}
+.wrap {
+  overflow: hidden;
+}
+.can > img,
+.wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.wrap {
+  mask: url('/assets/mask.png') 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: color-burn;
+}
+.label {
+  position: absolute;
+  top: 1.7%;
+  width: 432%;
+  height: 98.3%;
+  isolation: isolate;
+}
+.label img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fade[style*='opacity: 0'] {
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    transform var(--t),
+    opacity var(--t),
+    visibility 0s 2.3s;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
