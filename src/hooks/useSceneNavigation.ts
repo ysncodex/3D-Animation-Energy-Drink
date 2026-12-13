@@ -8,7 +8,6 @@ const SWIPE_PX = 50;
 const NEXT_KEYS = ['ArrowDown', 'ArrowRight', 'PageDown'];
 const PREV_KEYS = ['ArrowUp', 'ArrowLeft', 'PageUp'];
 
-/** Current scene plus wheel, keyboard and swipe controls. */
 export function useSceneNavigation() {
   const [scene, setScene] = useState<Scene>(0);
   const busy = useRef(false);

@@ -1,7 +1,6 @@
 import { asset } from '../data/content';
 import type { CanPose } from '../types';
 
-/** CSS "3D" can: a flat label slides inside a can-shaped mask. */
 export default function Can({
   pos: [x, y, w, r],
   labelOffset,

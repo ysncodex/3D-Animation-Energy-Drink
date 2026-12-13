@@ -1,6 +1,5 @@
 import type { Layout } from '../types';
 
-// Boxes are [left, top, width, height] in design px. Cans are [centerX, centerY, width, rotation].
 export const desktop: Layout = {
   size: [1920, 1098],
   title: [
@@ -88,7 +87,6 @@ export const mobile: Layout = {
   infoW: 230,
 };
 
-/** Label offset (% of can width) per scene. Sliding the label is what "spins" the can. */
 export const LABEL_OFFSETS = [-27.6, -295.3, -163.55];
 export const PORTRAIT_RATIO = 0.9;
 export const SCENE_COUNT = 3;

@@ -3,7 +3,6 @@ import type { Layout, Scene } from '../types';
 
 export default function ProductLineup({ layout: L, scene }: { layout: Layout; scene: Scene }) {
   const active = scene === SCENES.PRODUCTS;
-  // Side cans are every product with an exported image (green is the animated can).
   const sideIds = PRODUCTS.filter((p) => p.image).map((p) => p.id);
 
   return (

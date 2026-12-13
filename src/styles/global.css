@@ -36,7 +36,6 @@
   }
 }
 
-/* Scene motion and can compositing: kept as CSS because utilities cannot express them cleanly. */
 .move {
   transition:
     transform var(--t),

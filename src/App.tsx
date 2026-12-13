@@ -12,7 +12,6 @@ export default function App() {
   const layout = vw / vh < PORTRAIT_RATIO ? mobile : desktop;
   const [width, height] = layout.size;
   const scale = Math.min(vw / width, vh / height);
-  // Extra horizontal room on wide screens, used to pin items to the edges.
   const edge = layout === desktop ? (vw / scale - width) / 2 : 0;
 
   return (

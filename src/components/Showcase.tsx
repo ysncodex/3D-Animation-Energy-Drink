@@ -36,7 +36,6 @@ export default function Showcase({
         }}
       />
 
-      {/* drawn before the can so the can stands on top of it */}
       <img
         className="move absolute"
         alt=""
