@@ -2,13 +2,16 @@
 
 A responsive, animated landing page built from a Figma design for the Ontenet Digital Ltd. frontend developer task.
 
-**Live demo:** ADD-YOUR-VERCEL-LINK
+**Live demo:** [https://3d-animation-energy-drink-six.vercel.app/](https://3d-animation-energy-drink-six.vercel.app/)
+**Figma design:** [3D Animation Energy Drink Website](https://www.figma.com/design/cD0AuCsGC0zrupvtxeeUzI/3d-Animation-Energy-Drink-Website-%E2%9A%A1--Community-?node-id=1-2&t=0LgbsX7zqkkRSvE1-0)
 
 ## Tech stack
 
-- React 18
+- React 18 and TypeScript
+- Tailwind CSS for the interface
 - Vite 5
-- Plain CSS (transitions for all animation, no 3D or animation library)
+- Custom CSS for transitions and can compositing (no 3D or animation library)
+- GitHub Actions build check
 
 ## Run locally
 
@@ -17,6 +20,7 @@ Requires Node.js 18 or newer.
 ```bash
 npm install
 npm run dev       # development server
+npm run typecheck # type check
 npm run build     # production build in dist/
 npm run preview   # preview the production build
 ```
@@ -36,10 +40,34 @@ npm run preview   # preview the production build
 ## Project structure
 
 ```
-src/main.jsx     components, scene positions and interactions
-src/styles.css   styling, blending and responsive rules
-public/assets/   images exported from Figma
+src/
+  App.tsx            page composition and scaling
+  main.tsx           entry point
+  components/        Navbar, Showcase, Can, HeroFooter, ProductLineup
+  types.ts           shared types
+  hooks/             useViewport, useSceneNavigation
+  config/layouts.ts  scene positions for landscape and portrait
+  data/content.ts    links and product data
+  styles/global.css  styling, blending and responsive rules
+public/assets/       images exported from Figma
 ```
+
+## Controls
+
+| Action          | Input                                             |
+| --------------- | ------------------------------------------------- |
+| Next scene      | Click, scroll down, swipe up, Down or Right arrow |
+| Previous scene  | Scroll up, swipe down, Up or Left arrow           |
+| Jump to a scene | Menu links and buttons                            |
+
+## Deployment
+
+Import the repository in Vercel and deploy with the Vite preset (build `npm run build`, output `dist`).
+
+## Known limitations
+
+- Portrait and landscape are scaled canvases, so text becomes small on very small screens.
+- Buttons and social links have no real destinations yet.
 
 ## Design decisions
 
